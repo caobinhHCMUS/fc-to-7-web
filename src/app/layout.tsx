@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "FC Tổ 7",
   },
-  icons: { icon: "/images/branding/" },
+  icons: { icon: "/images/branding/icon.png" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

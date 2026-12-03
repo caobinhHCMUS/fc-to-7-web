@@ -39,17 +39,17 @@ export const getFeaturedPlayer = async () => {
 
 export const getClubDescription = () =>
   isSupabaseConfigured()
-    ? "Built by the game. Driven by our community. This is Football Club."
-    : "A club built on hard work, togetherness, and a love for the game. This is our story.";
+    ? "FC Tổ 7 - gắn kết bằng tình đồng đội, cháy hết mình cùng bóng đá phong trào."
+    : "Đội bóng được xây dựng từ tinh thần đồng đội, sự bền bỉ và tình yêu dành cho trái bóng tròn.";
 
 export const getClubSettings = unstable_cache(async (): Promise<ClubSettings> => {
   const supabase = createPublicSupabaseClient();
   if (!supabase) {
     return {
       id: "demo-settings",
-      club_name: "FOOTBALL CLUB",
+      club_name: "FC Tổ 7",
       club_logo: null,
-      club_description: "A club built on hard work, togetherness, and a love for the game.",
+      club_description: "Đội bóng được xây dựng từ tinh thần đồng đội, sự bền bỉ và tình yêu dành cho trái bóng tròn.",
       primary_color: "#e23b32",
       facebook_url: "https://facebook.com",
       instagram_url: "https://instagram.com",
@@ -59,9 +59,9 @@ export const getClubSettings = unstable_cache(async (): Promise<ClubSettings> =>
   if (error) throw new Error(`Unable to load club settings: ${error.message}`);
   return data ?? {
     id: "default-settings",
-    club_name: "FOOTBALL CLUB",
+    club_name: "FC Tổ 7",
     club_logo: null,
-    club_description: "A club built on hard work, togetherness, and a love for the game.",
+    club_description: "Đội bóng được xây dựng từ tinh thần đồng đội, sự bền bỉ và tình yêu dành cho trái bóng tròn.",
     primary_color: "#e23b32",
     facebook_url: null,
     instagram_url: null,

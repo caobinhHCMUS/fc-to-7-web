@@ -14,7 +14,7 @@ export async function requireAdmin() {
     .eq("user_id", user.id)
     .maybeSingle();
 
-  if (error) throw new Error(`Could not verify admin access: ${error.message}`);
+  if (error) throw new Error(`Không thể xác minh quyền quản trị: ${error.message}`);
   if (!profile || !["admin", "editor"].includes(profile.role)) redirect("/admin/login?error=unauthorized");
   return { supabase, user, profile };
 }

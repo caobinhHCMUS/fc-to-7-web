@@ -5,8 +5,8 @@ import { ArrowUpRight, Trophy } from "lucide-react";
 import { getPlayers } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Achievements",
-  description: "Published player achievements and milestones from Football Club.",
+  title: "Thành tích",
+  description: "Những dấu mốc và thành tích đã được FC Tổ 7 ghi nhận.",
 };
 
 export default async function AchievementsPage() {
@@ -30,16 +30,16 @@ export default async function AchievementsPage() {
           priority
         />
         <div className="page-wrap page-hero-content">
-          <span className="eyebrow">Moments worth remembering</span>
-          <h1 className="display">Achievements</h1>
-          <p>Recognizing the milestones and accomplishments shared by our players.</p>
+          <span className="eyebrow">Những dấu mốc đáng nhớ</span>
+          <h1 className="display">Thành tích</h1>
+          <p>Ghi nhận những cột mốc và dấu ấn đáng tự hào của các thành viên FC Tổ 7.</p>
         </div>
       </section>
       <section className="page-wrap editorial-section">
         <div className="section-heading">
           <div>
-            <span className="eyebrow">Player milestones · {achievements.length}</span>
-            <h2 className="display">Earned together</h2>
+            <span className="eyebrow">Dấu mốc cầu thủ · {achievements.length}</span>
+            <h2 className="display">Nỗ lực được ghi nhận</h2>
           </div>
         </div>
         {achievements.length ? (
@@ -51,14 +51,14 @@ export default async function AchievementsPage() {
                   {achievement}
                 </p>
                 <Link className="text-link" href={`/players/${player.slug}`}>
-                  {player.full_name} · No. {String(player.shirt_number).padStart(2, "0")}
+                  {player.full_name} · Số áo {String(player.shirt_number).padStart(2, "0")}
                   <ArrowUpRight size={14} />
                 </Link>
               </article>
             ))}
           </div>
         ) : (
-          <div className="empty-state">No achievements have been published by the club yet.</div>
+          <div className="empty-state">CLB chưa cập nhật thành tích nào. Hãy quay lại để xem những dấu mốc mới nhất nhé.</div>
         )}
       </section>
     </>

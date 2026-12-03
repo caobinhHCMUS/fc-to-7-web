@@ -4,22 +4,22 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: {
-    default: "Football Club | Built by the game",
-    template: "%s | Football Club",
+    default: "FC Tổ 7 | Đam mê trên từng trận đấu",
+    template: "%s | FC Tổ 7",
   },
-  description: "The home of Football Club. Discover our squad, story, and moments from the pitch.",
+  description: "Trang chủ FC Tổ 7. Khám phá đội hình, câu chuyện và những khoảnh khắc bóng đá đáng nhớ của chúng tôi.",
   openGraph: {
-    title: "Football Club | Built by the game",
-    description: "Discover the squad, story, and moments from the pitch.",
+    title: "FC Tổ 7 | Đam mê trên từng trận đấu",
+    description: "Khám phá đội hình, câu chuyện và những khoảnh khắc đáng nhớ của FC Tổ 7.",
     type: "website",
-    siteName: "Football Club",
+    siteName: "FC Tổ 7",
   },
   icons: { icon: "/images/branding/club-mark.svg" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="vi">
       <body>{children}</body>
     </html>
   );

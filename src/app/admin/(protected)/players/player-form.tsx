@@ -1,28 +1,80 @@
+"use client";
+
+import { useActionState, useRef, useState } from "react";
 import Link from "next/link";
 import { savePlayerAction } from "@/features/admin/actions";
 import type { Player, PlayerStatistics } from "@/types/database";
 
+type PlayerFormValues = {
+  full_name: string;
+  nickname: string;
+  shirt_number: string;
+  position: string;
+  date_of_birth: string;
+  height_cm: string;
+  preferred_foot: string;
+  biography: string;
+  achievements: string;
+  is_featured: boolean;
+  matches_played: string;
+  goals: string;
+  assists: string;
+  clean_sheets: string;
+};
+
+const initialActionState = { error: null as string | null };
+
 export function PlayerForm({ player, stats }: { player?: Player; stats?: PlayerStatistics | null }) {
+  const selectedAvatar = useRef<File | null>(null);
+  const [state, formAction, pending] = useActionState(async (previousState: { error: string | null }, formData: FormData) => {
+    const submittedAvatar = formData.get("avatar");
+    if (selectedAvatar.current && (!(submittedAvatar instanceof File) || submittedAvatar.size === 0)) {
+      formData.set("avatar", selectedAvatar.current);
+    }
+    return savePlayerAction(previousState, formData);
+  }, initialActionState);
+  const [values, setValues] = useState<PlayerFormValues>({
+    full_name: player?.full_name || "",
+    nickname: player?.nickname || "",
+    shirt_number: player ? String(player.shirt_number) : "",
+    position: player?.position || "Forward",
+    date_of_birth: player?.date_of_birth || "",
+    height_cm: player?.height_cm ? String(player.height_cm) : "",
+    preferred_foot: player?.preferred_foot || "",
+    biography: player?.biography || "",
+    achievements: player?.achievements || "",
+    is_featured: player?.is_featured || false,
+    matches_played: stats?.matches_played == null ? "" : String(stats.matches_played),
+    goals: stats?.goals == null ? "" : String(stats.goals),
+    assists: stats?.assists == null ? "" : String(stats.assists),
+    clean_sheets: stats?.clean_sheets == null ? "" : String(stats.clean_sheets),
+  });
+
+  function update<K extends keyof PlayerFormValues>(key: K, value: PlayerFormValues[K]) {
+    setValues((current) => ({ ...current, [key]: value }));
+  }
+
   return (
-    <form className="admin-form" action={savePlayerAction}>
+    <form className="admin-form" action={formAction}>
       {player && <><input type="hidden" name="player_id" value={player.id} /><input type="hidden" name="existing_avatar" value={player.avatar_url || ""} /></>}
-      <label>Full name<input name="full_name" required minLength={2} maxLength={100} defaultValue={player?.full_name} /></label>
-      <label>Nickname<input name="nickname" maxLength={80} defaultValue={player?.nickname || ""} /></label>
-      <label>Shirt number<input type="number" name="shirt_number" min={0} max={99} required defaultValue={player?.shirt_number} /></label>
-      <label>Position<select name="position" required defaultValue={player?.position || "Forward"}><option>Goalkeeper</option><option>Defender</option><option>Midfielder</option><option>Forward</option></select></label>
-      <label>Date of birth<input type="date" name="date_of_birth" defaultValue={player?.date_of_birth || ""} /></label>
-      <label>Height (cm)<input type="number" name="height_cm" min={100} max={250} defaultValue={player?.height_cm || ""} /></label>
-      <label>Preferred foot<select name="preferred_foot" defaultValue={player?.preferred_foot || ""}><option value="">Not specified</option><option>Right</option><option>Left</option><option>Both</option></select></label>
-      <label>Player portrait<input type="file" name="avatar" accept="image/jpeg,image/png,image/webp,image/avif" /></label>
-      <label className="full">Biography<textarea name="biography" maxLength={3000} defaultValue={player?.biography || ""} /></label>
-      <label className="full">Achievements<textarea name="achievements" maxLength={1500} defaultValue={player?.achievements || ""} placeholder="Add verified player or club achievements, one per line." /></label>
-      <label className="full" style={{ display: "flex", alignItems: "center", gap: 9 }}><input type="checkbox" name="is_featured" defaultChecked={player?.is_featured} style={{ width: 16, minHeight: 16 }} /> Feature this player on the homepage</label>
-      <div className="full"><h2 style={{ margin: "5px 0", fontSize: 15 }}>Statistics</h2><p style={{ margin: "0 0 12px", color: "#777", fontSize: 11 }}>Only enter verified club statistics. Leave blank when unavailable.</p></div>
-      <label>Matches played<input type="number" name="matches_played" min={0} defaultValue={stats?.matches_played ?? ""} /></label>
-      <label>Goals<input type="number" name="goals" min={0} defaultValue={stats?.goals ?? ""} /></label>
-      <label>Assists<input type="number" name="assists" min={0} defaultValue={stats?.assists ?? ""} /></label>
-      <label>Clean sheets<input type="number" name="clean_sheets" min={0} defaultValue={stats?.clean_sheets ?? ""} /></label>
-      <div className="full" style={{ display: "flex", gap: 12, alignItems: "center" }}><button type="submit" className="red-button">Save player</button><Link href="/admin/players" style={{ color: "#777", fontSize: 12 }}>Cancel</Link></div>
+      {state.error && <p className="form-error full" role="alert">{state.error}</p>}
+      <label>Họ và tên<input name="full_name" required minLength={2} maxLength={100} value={values.full_name} onChange={(event) => update("full_name", event.target.value)} /></label>
+      <label>Biệt danh<input name="nickname" maxLength={80} value={values.nickname} onChange={(event) => update("nickname", event.target.value)} /></label>
+      <label>Số áo<input type="number" name="shirt_number" min={0} max={99} required value={values.shirt_number} onChange={(event) => update("shirt_number", event.target.value)} /></label>
+      <label>Vị trí<select name="position" required value={values.position} onChange={(event) => update("position", event.target.value)}><option value="Goalkeeper">Thủ môn</option><option value="Defender">Hậu vệ</option><option value="Midfielder">Tiền vệ</option><option value="Forward">Tiền đạo</option></select></label>
+      <label>Ngày sinh<input type="date" name="date_of_birth" value={values.date_of_birth} onChange={(event) => update("date_of_birth", event.target.value)} /></label>
+      <label>Chiều cao (cm)<input type="number" name="height_cm" min={100} max={250} value={values.height_cm} onChange={(event) => update("height_cm", event.target.value)} /></label>
+      <label>Chân thuận<select name="preferred_foot" value={values.preferred_foot} onChange={(event) => update("preferred_foot", event.target.value)}><option value="">Chưa cập nhật</option><option value="Right">Chân phải</option><option value="Left">Chân trái</option><option value="Both">Hai chân</option></select></label>
+      <label>Ảnh cầu thủ<input type="file" name="avatar" accept="image/jpeg,image/png,image/webp,image/avif" onChange={(event) => { selectedAvatar.current = event.target.files?.[0] || null; }} /><span style={{ color: "#777", fontSize: 10, fontWeight: 400 }}>Ảnh JPG, PNG, WebP hoặc AVIF; dung lượng tối đa 4 MB. Không chọn ảnh để giữ ảnh hiện tại.</span></label>
+      <label className="full">Giới thiệu<textarea name="biography" maxLength={3000} value={values.biography} onChange={(event) => update("biography", event.target.value)} /></label>
+      <label className="full">Thành tích<textarea name="achievements" maxLength={1500} value={values.achievements} onChange={(event) => update("achievements", event.target.value)} placeholder="Nhập thành tích đã được xác nhận, mỗi dòng một nội dung." /></label>
+      <label className="full" style={{ display: "flex", alignItems: "center", gap: 9 }}><input type="checkbox" name="is_featured" checked={values.is_featured} onChange={(event) => update("is_featured", event.target.checked)} style={{ width: 16, minHeight: 16 }} /> Đưa cầu thủ lên trang chủ</label>
+      <div className="full"><h2 style={{ margin: "5px 0", fontSize: 15 }}>Thống kê</h2><p style={{ margin: "0 0 12px", color: "#777", fontSize: 11 }}>Chỉ nhập số liệu đã được xác nhận. Để trống nếu chưa có thông tin.</p></div>
+      <label>Số trận ra sân<input type="number" name="matches_played" min={0} value={values.matches_played} onChange={(event) => update("matches_played", event.target.value)} /></label>
+      <label>Bàn thắng<input type="number" name="goals" min={0} value={values.goals} onChange={(event) => update("goals", event.target.value)} /></label>
+      <label>Kiến tạo<input type="number" name="assists" min={0} value={values.assists} onChange={(event) => update("assists", event.target.value)} /></label>
+      <label>Trận giữ sạch lưới<input type="number" name="clean_sheets" min={0} value={values.clean_sheets} onChange={(event) => update("clean_sheets", event.target.value)} /></label>
+      <div className="full" style={{ display: "flex", gap: 12, alignItems: "center" }}><button type="submit" className="red-button" disabled={pending}>{pending ? "Đang lưu…" : "Lưu cầu thủ"}</button><Link href="/admin/players" style={{ color: "#777", fontSize: 12 }}>Hủy</Link></div>
     </form>
   );
 }

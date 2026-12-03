@@ -3,12 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-export const metadata: Metadata = { title: "About the Club", description: "The values, people, and story behind Football Club." };
+export const metadata: Metadata = { title: "Giới thiệu", description: "Tìm hiểu câu chuyện, con người và giá trị làm nên FC Tổ 7." };
 
 const values = [
-  ["Togetherness", "This club is made by all of us. We look out for one another, on the pitch and beyond it."],
-  ["Courage", "We take the game on, back each other, and give our best even when it gets difficult."],
-  ["Respect", "We honour the game, our opponents, our community, and everyone who wears the badge."],
+  ["Đồng đội", "CLB được tạo nên từ tất cả chúng ta. Cùng quan tâm, hỗ trợ nhau cả trên sân lẫn ngoài đời."],
+  ["Bản lĩnh", "Dám chơi, dám cống hiến và luôn tin tưởng đồng đội, kể cả khi trận đấu trở nên khó khăn."],
+  ["Tôn trọng", "Tôn trọng cuộc chơi, đối thủ, cộng đồng và tất cả những ai khoác lên mình màu áo CLB."],
 ];
 
 export default function AboutPage() {
@@ -16,30 +16,30 @@ export default function AboutPage() {
     <>
       <section className="page-hero">
         <Image src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1800&q=80" alt="" fill sizes="100vw" priority />
-        <div className="page-wrap page-hero-content"><span className="eyebrow">More than a club</span><h1 className="display">Our story</h1><p>Rooted in our community. United by a shared love for the game.</p></div>
+        <div className="page-wrap page-hero-content"><span className="eyebrow">Hơn cả một đội bóng</span><h1 className="display">Giới thiệu</h1><p>Gắn bó với cộng đồng, kết nối bằng tình yêu bóng đá.</p></div>
       </section>
       <section className="page-wrap about-grid">
-        <div><span className="eyebrow">A club for everyone</span><h2 className="display">The game<br />brings us<br />together.</h2></div>
+        <div><span className="eyebrow">Sân chơi cho mọi người</span><h2 className="display">Bóng đá<br />kết nối<br />chúng ta.</h2></div>
         <div>
-          <p>Football Club is a community club with a simple belief: football is at its best when everyone has a place in it. We play for the feeling, the friendships, and the moments that stay with us long after the final whistle.</p>
-          <p>Our story is still being written by the players, supporters, families, volunteers, and neighbours who show up for one another. We are proud of where we come from and excited about where we are going.</p>
-          <p>Whether you&apos;re on the pitch or on the sideline, you are part of this team.</p>
-          <Link className="text-link" href="/squad">Meet the people <ArrowUpRight size={15} /></Link>
+          <p>FC Tổ 7 là một đội bóng phong trào với niềm tin giản dị: bóng đá hay nhất khi ai cũng có chỗ trong đội. Chúng ta ra sân vì niềm vui, tình anh em và những khoảnh khắc còn được nhắc lại sau tiếng còi mãn cuộc.</p>
+          <p>Câu chuyện của CLB được viết tiếp bởi cầu thủ, cổ động viên, gia đình, anh em hậu cần và những người luôn có mặt vì nhau. Tự hào về nơi mình bắt đầu, chúng ta cùng hướng đến những chặng đường mới.</p>
+          <p>Dù ở trên sân hay bên ngoài đường biên, bạn luôn là một phần của đội bóng.</p>
+          <Link className="text-link" href="/squad">Gặp gỡ anh em trong đội <ArrowUpRight size={15} /></Link>
         </div>
       </section>
       <section className="page-wrap">
         <div className="history-banner">
           <Image src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=1400&q=85" alt="Football team standing together" fill sizes="(max-width: 650px) 100vw, 80vw" />
-          <div className="history-copy"><span className="eyebrow">Our identity</span><h2 className="display">One badge.<br />Many voices.</h2><p>Black for our strength. White for the possibility ahead. Red for the passion that never leaves.</p></div>
+          <div className="history-copy"><span className="eyebrow">Bản sắc FC Tổ 7</span><h2 className="display">Chung màu áo.<br />Chung tiếng nói.</h2><p>Sắc đen tượng trưng cho bản lĩnh. Sắc trắng là những cơ hội phía trước. Sắc đỏ là ngọn lửa đam mê luôn cháy trong mỗi người.</p></div>
         </div>
       </section>
       <section className="page-wrap" style={{ paddingTop: 75 }}>
-        <div className="section-heading"><div><span className="eyebrow">What we stand for</span><h2 className="display">Our values</h2></div></div>
+        <div className="section-heading"><div><span className="eyebrow">Điều chúng ta cùng tin</span><h2 className="display">Giá trị CLB</h2></div></div>
         <div className="values-grid">{values.map(([title, description]) => <article className="value-card" key={title}><h3>{title}</h3><p>{description}</p></article>)}</div>
       </section>
       <section className="page-wrap" style={{ paddingBottom: 80 }}>
-        <div className="section-heading"><div><span className="eyebrow">Come say hello</span><h2 className="display">Stay connected</h2></div></div>
-        <p style={{ maxWidth: 520, color: "#aaa", lineHeight: 1.8 }}>For club enquiries, community partnerships, or just to talk football, get in touch with our team.</p>
+        <div className="section-heading"><div><span className="eyebrow">Kết nối cùng CLB</span><h2 className="display">Hẹn gặp trên sân</h2></div></div>
+        <p style={{ maxWidth: 520, color: "#aaa", lineHeight: 1.8 }}>Liên hệ với chúng tôi để trao đổi về CLB, hoạt động cộng đồng hoặc đơn giản là cùng nói chuyện bóng đá.</p>
         <div className="hero-actions" style={{ marginTop: 24 }}><a href="mailto:hello@footballclub.example" className="red-button">hello@footballclub.example <ArrowUpRight size={15} /></a><a href="https://instagram.com" className="outline-button" target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={15} /></a></div>
       </section>
     </>

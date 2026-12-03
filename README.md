@@ -12,7 +12,7 @@ A responsive, editorial-style football club website built with Next.js, TypeScri
 - A public Achievements page aggregating published player milestones.
 - Gallery albums, position/category filtering, keyboard-accessible full-screen viewer, lazy-loaded responsive images, and paginated loading.
 - Admin sign-in backed by Supabase Auth, profile-role authorization, server-side CRUD for players, albums, photos, and club settings.
-- Image uploads to public Supabase Storage buckets with server-side MIME and 5 MB size checks.
+- Image uploads to public Supabase Storage buckets with server-side MIME and 4 MB size checks.
 - PostgreSQL schema, development seed data, row-level security, and storage policies.
 - Dynamic sitemap, robots rules, Open Graph metadata, loading/error/not-found states.
 - Supabase-free local demo mode using included illustrative content.
@@ -94,14 +94,14 @@ Admin pages live in the `(protected)` route group, so the URL remains `/admin/..
 
 ## Database schema
 
-- `players`: UUID primary key, unique URL slug, position enum, player details, optional portrait, featured flag, achievements, and timestamps.
+- `players`: UUID primary key, unique URL slug, non-unique shirt number, position enum, player details, optional portrait, featured flag, achievements, and timestamps.
 - `player_statistics`: one-to-one with players (`player_id` unique, `ON DELETE CASCADE`); nullable count fields remain empty unless verified values are supplied.
 - `gallery_albums`: album metadata and optional cover.
 - `gallery_photos`: many-to-one album relationship (`ON DELETE CASCADE`).
 - `club_settings`: club name, logo, description, brand color, and social links.
 - `admin_profiles`: one profile per Supabase Auth user with `admin` or `editor` role.
 
-Indexes support player position/number, featured players, album chronology, and photos within an album. The migration enables RLS on every table, allows public reads only for showcase content, and limits writes to authorized profiles. Public Storage read access is limited to the three showcase buckets; uploads, updates, and deletes require an authorized profile.
+Indexes support player position/number, featured players, album chronology, and photos within an album. The migration enables RLS on every table, allows public reads only for showcase content, and limits writes to authorized profiles. Public Storage read access is limited to the three showcase buckets; uploads, updates, and deletes require an authorized profile. The latest migration caps all three image buckets at 4 MB.
 
 ## Requirements and installation
 
@@ -166,7 +166,7 @@ npm start         # Run the production build
 - Add only real, verified statistics. Blank statistics are omitted from public player profiles.
 - Add/edit/delete albums, upload photos to albums, and delete photos.
 - Update the club name, identity, primary accent color, and social URLs.
-- Images are limited to JPEG, PNG, WebP, or AVIF and 5 MB. Supabase bucket policies enforce an equivalent size/MIME allowlist.
+- Images are limited to JPEG, PNG, WebP, or AVIF and 4 MB to stay within Vercel's Server Action request limit. Supabase Storage bucket limits are kept in sync by the latest migration.
 
 ## Deployment to Vercel
 

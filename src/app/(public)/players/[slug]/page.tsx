@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const player = (await getPlayers()).find((item) => item.slug === slug);
   if (!player) return { title: "Không tìm thấy cầu thủ" };
-  const displayName = player.nickname || player.full_name;
+  const displayName = player.nickname?.trim() || player.full_name;
   return {
     title: `${displayName} · ${positionLabel(player.position)}`,
     description: player.biography || `Hồ sơ cầu thủ ${player.full_name}, số áo ${player.shirt_number} của FC Tổ 7.`,
@@ -30,14 +30,15 @@ export default async function PlayerPage({ params }: Props) {
   if (!player) notFound();
   const stats = player.player_statistics;
   const image = player.avatar_url || "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1600&q=90";
-  const displayName = player.nickname || player.full_name;
+  const nickname = player.nickname?.trim();
+  const displayName = nickname || player.full_name;
   return (
     <>
       <section className="profile-hero">
         <Image src={image} alt={`Ảnh cầu thủ ${player.full_name}`} fill priority sizes="100vw" />
         <div className="page-wrap profile-content">
         <Link href="/squad" className="text-link" style={{ marginBottom: 15 }}><ArrowLeft size={14} /> Quay lại đội hình</Link>
-        <div><span className="eyebrow">{positionLabel(player.position)} · Đội một</span><h1 className="display">{player.nickname ? <span className="nickname">{displayName}</span> : displayName}</h1></div>
+        <div><span className="eyebrow">{positionLabel(player.position)} · Đội một</span><h1 className="display">{nickname ? <span className="nickname">{displayName}</span> : displayName}</h1></div>
           <div className="profile-number">{String(player.shirt_number).padStart(2, "0")}</div>
           <div className="profile-facts">
           <div><small>Số áo</small><strong>{String(player.shirt_number).padStart(2, "0")}</strong></div>

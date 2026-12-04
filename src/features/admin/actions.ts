@@ -1,7 +1,7 @@
 "use server";
 
 import { z } from "zod";
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -184,7 +184,7 @@ export async function savePlayerAction(_previousState: { error: string | null },
     revalidatePath(`/players/${playerData.slug}`);
     revalidatePath("/admin");
     revalidatePath("/admin/players");
-    revalidateTag("players", "max");
+    updateTag("players");
   } catch (error) {
     return { error: playerSaveError(error) };
   }
@@ -201,7 +201,7 @@ export async function deletePlayerAction(formData: FormData) {
   revalidatePath("/squad");
   revalidatePath("/admin");
   revalidatePath("/admin/players");
-  revalidateTag("players", "max");
+  updateTag("players");
   redirect("/admin/players?status=player-deleted");
 }
 

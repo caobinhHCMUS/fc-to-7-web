@@ -5,7 +5,8 @@ import { positionLabel } from "@/lib/utils";
 
 export function PlayerCard({ player }: { player: Player }) {
   const image = player.avatar_url || "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=700&q=85";
-  const [first, ...rest] = player.full_name.split(" ");
+  const displayName = player.nickname?.trim() || player.full_name;
+  const [first, ...rest] = displayName.split(" ");
   return (
     <Link className="player-card" href={`/players/${player.slug}`} aria-label={`Xem hồ sơ cầu thủ ${player.full_name}`}>
       <div className="player-card-image">
@@ -14,7 +15,7 @@ export function PlayerCard({ player }: { player: Player }) {
       <span className="player-card-number">{String(player.shirt_number).padStart(2, "0")}</span>
       <div className="player-card-info">
         <small>{positionLabel(player.position)}{player.is_featured ? " · Nổi bật" : ""}</small>
-        <h3>{first} <span>{rest.join(" ")}</span></h3>
+        <h3>{first}{rest.length > 0 && <> <span>{rest.join(" ")}</span></>}</h3>
       </div>
     </Link>
   );

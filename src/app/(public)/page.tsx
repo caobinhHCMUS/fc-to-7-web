@@ -10,6 +10,8 @@ const heroImage = "https://images.unsplash.com/photo-1522778119026-d647f0596c20?
 export default async function HomePage() {
   const [players, featured, albums, photos, settings] = await Promise.all([getPlayers(), getFeaturedPlayer(), getAlbums(), getPhotos(), getClubSettings()]);
   const heroPlayer = featured ?? players[0];
+  const featuredDisplayName = heroPlayer?.nickname?.trim() || heroPlayer?.full_name || "";
+  const [featuredFirstName, ...featuredNameRest] = featuredDisplayName.split(" ");
   return (
     <>
       <section className="hero">
@@ -42,7 +44,7 @@ export default async function HomePage() {
             <div className="feature-player-photo"><Image src={heroPlayer.avatar_url || heroImage} alt={`Cầu thủ nổi bật ${heroPlayer.full_name}`} fill sizes="(max-width: 650px) 100vw, 65vw" /></div>
             <div className="feature-player-copy">
               <span className="eyebrow">Cầu thủ nổi bật · Số áo {String(heroPlayer.shirt_number).padStart(2, "0")}</span>
-              <h2 className="display">{heroPlayer.full_name.split(" ")[0]}<br />{heroPlayer.full_name.split(" ").slice(1).join(" ")}</h2>
+              <h2 className="display">{featuredFirstName}{featuredNameRest.length > 0 && <><br />{featuredNameRest.join(" ")}</>}</h2>
               <p>{heroPlayer.biography || "Gặp gỡ một cầu thủ luôn thi đấu hết mình vì màu áo."}</p>
               <div className="player-meta">
                 <div><small>Vị trí</small><strong>{positionLabel(heroPlayer.position)}</strong></div>

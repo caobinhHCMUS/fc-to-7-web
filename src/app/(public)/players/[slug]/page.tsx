@@ -16,11 +16,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const player = (await getPlayers()).find((item) => item.slug === slug);
   if (!player) return { title: "Không tìm thấy cầu thủ" };
-  const displayName = player.nickname?.trim() || player.full_name;
   return {
-    title: `${displayName} · ${positionLabel(player.position)}`,
+    title: `${player.full_name} · ${positionLabel(player.position)}`,
     description: player.biography || `Hồ sơ cầu thủ ${player.full_name}, số áo ${player.shirt_number} của FC Tổ 7.`,
-    openGraph: { title: `${displayName} | FC Tổ 7`, description: player.biography || `Hồ sơ cầu thủ ${player.full_name} tại FC Tổ 7.`, images: player.avatar_url ? [player.avatar_url] : [] },
+    openGraph: { title: `${player.full_name} | FC Tổ 7`, description: player.biography || `Hồ sơ cầu thủ ${player.full_name} tại FC Tổ 7.`, images: player.avatar_url ? [player.avatar_url] : [] },
   };
 }
 
@@ -31,14 +30,14 @@ export default async function PlayerPage({ params }: Props) {
   const stats = player.player_statistics;
   const image = player.avatar_url || "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1600&q=90";
   const nickname = player.nickname?.trim();
-  const displayName = nickname || player.full_name;
+  const [firstName, ...nameRest] = player.full_name.split(" ");
   return (
     <>
       <section className="profile-hero">
         <Image src={image} alt={`Ảnh cầu thủ ${player.full_name}`} fill priority sizes="100vw" />
         <div className="page-wrap profile-content">
         <Link href="/squad" className="text-link" style={{ marginBottom: 15 }}><ArrowLeft size={14} /> Quay lại đội hình</Link>
-        <div><span className="eyebrow">{positionLabel(player.position)} · Đội một</span><h1 className="display">{nickname ? <span className="nickname">{displayName}</span> : displayName}</h1></div>
+        <div><span className="eyebrow">{positionLabel(player.position)} · Đội một</span><h1 className="display">{firstName}<br /><span className="nickname">{nameRest.join(" ")}</span></h1>{nickname && <p style={{ position: "relative", margin: "15px 0 0", color: "#ddd", fontSize: 13 }}>Biệt danh · {nickname}</p>}</div>
           <div className="profile-number">{String(player.shirt_number).padStart(2, "0")}</div>
           <div className="profile-facts">
           <div><small>Số áo</small><strong>{String(player.shirt_number).padStart(2, "0")}</strong></div>
